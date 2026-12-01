@@ -5,6 +5,17 @@ All notable changes to OKF Workbench are documented in this file.
 The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and intends to use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) after the first public release.
 
+## 0.4.4 - 2026-12-01
+
+### Changed
+
+- Update development tooling: typescript-eslint 8.74.0, Vitest 5.1.2, and Node.js
+  types 24.19.4. The Vitest update also refreshes Vite to 8.4.0 and Rolldown to
+  1.3.4 in the development lockfile.
+- Update the development-tooling overrides to cross-spawn 7.1.0, glob 14.0.6, and minimatch 11.0.5.
+- Preserve the VS Code 1.123 API floor and existing VS Code and VSCodium
+  qualification targets. There are no intended changes to extension or CLI behavior.
+
 ## 0.4.3 - 2026-11-25
 
 ### Changed

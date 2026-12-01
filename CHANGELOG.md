@@ -12,6 +12,7 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 - Update development tooling: typescript-eslint 8.74.0, Vitest 5.1.2, and Node.js
   types 24.19.4. The Vitest update also refreshes Vite to 8.4.0 and Rolldown to
   1.3.4 in the development lockfile.
+- Update the development-tooling overrides to cross-spawn 7.1.0, glob 14.0.6, and minimatch 11.0.5.
 - Preserve the VS Code 1.123 API floor and existing VS Code and VSCodium
   qualification targets. There are no intended changes to extension or CLI behavior.
 

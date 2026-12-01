@@ -41,9 +41,9 @@ afterEach(async () => {
 describe('patched development globbing dependencies', () => {
   test('caps optimized parent traversal pattern expansion', () => {
     const pattern = `${'**/../a/b/'.repeat(8)}x.ts`;
-    const matcher = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-
-    expect(matcher.globParts.length).toBeLessThanOrEqual(64);
+    expect(() => new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 })).toThrow(
+      /^optimizationLevel 2: too many patterns/,
+    );
     expect(new Minimatch('src/**/!(*.test).{ts,mjs}').match('src/nested/名前.mjs')).toBe(true);
     expect(new Minimatch('src/**/!(*.test).{ts,mjs}').match('src/nested/a.test.ts')).toBe(false);
   });

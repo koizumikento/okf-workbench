@@ -459,8 +459,8 @@
     "serialize-javascript": "7.1.3",
     "@azure/msal-node": "7.1.0",
     "glob": "14.0.6",
-    "minimatch": "11.0.5",
-    "cross-spawn": "7.1.0"
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.2"
   },
   "allowScripts": {
     "@vscode/vsce-sign@2.1.1": true,

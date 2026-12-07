@@ -5,6 +5,21 @@ All notable changes to OKF Workbench are documented in this file.
 The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and intends to use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) after the first public release.
 
+## 0.4.5 - 2026-12-07
+
+### Changed
+
+- Update the local 3D graph renderer to 3d-force-graph 1.80.3 and refresh the
+  corresponding third-party notices.
+- Refresh the development toolchain to Playwright 1.65.2 and Prettier 3.10.2,
+  and pin setup-node 7.2.0 in GitHub Actions.
+- Preserve the VS Code 1.123 API floor and existing compatibility targets.
+
+### Security
+
+- Update the development-only cross-spawn and minimatch overrides to 7.1.2
+  and 11.0.10, respectively.
+
 ## 0.4.4 - 2026-12-01
 
 ### Changed

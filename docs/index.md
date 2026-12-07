@@ -73,6 +73,7 @@ are the source of truth for the initial product and engineering direction.
 | Document | Purpose |
 | --- | --- |
 | [Release checklist](release-checklist.md) | Immutable candidate, approval, publication, verification, and rollback gates |
+| [0.4.5 release record](releases/0.4.5.md) | Maintenance release and distribution evidence |
 | [0.4.4 release record](releases/0.4.4.md) | Maintenance release candidate and qualification status |
 | [0.4.3 release record](releases/0.4.3.md) | Published assets and exact-candidate qualification |
 | [0.4.2 release record](releases/0.4.2.md) | Historical qualification for the published predecessor |

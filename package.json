@@ -439,7 +439,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "24.19.4",
     "@types/vscode": "1.120.0",
     "@vscode/test-cli": "0.0.15",
@@ -448,7 +448,7 @@
     "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "ovsx": "1.4.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"

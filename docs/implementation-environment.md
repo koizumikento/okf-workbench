@@ -167,6 +167,12 @@ and coverage include/exclude patterns. Full audit, clean installation, the exist
 CLI/API tests, reproducible inspected VSIX packaging, and supported-editor lifecycle
 gates are required before merge. This work publishes no release.
 
+The 2026-12-07 maintenance refreshes the existing development-only overrides to
+`cross-spawn` `7.1.2` and `minimatch` `11.0.10` for the registry advisories
+reported by the full-tree audit. The npm lockfile changes only those two
+packages. The runtime dependency set, install-script policy, pinned toolchain,
+supported-editor floor, and release version are unchanged.
+
 ## Source layout
 
 The planned layout is refined as follows:

@@ -428,7 +428,7 @@
     "check": "npm run format && npm run lint && npm run typecheck && npm run rust:format && npm run rust:lint && npm run rust:test && npm run rust:notices:check && npm run test && npm run test:acceptance && npm run dependency:check && npm run test:security:all"
   },
   "dependencies": {
-    "3d-force-graph": "1.80.2",
+    "3d-force-graph": "1.80.3",
     "micromark": "4.0.3",
     "micromark-core-commonmark": "2.0.4",
     "micromark-util-decode-string": "2.0.1",
@@ -459,8 +459,8 @@
     "serialize-javascript": "7.1.3",
     "@azure/msal-node": "7.1.0",
     "glob": "14.0.6",
-    "minimatch": "11.0.5",
-    "cross-spawn": "7.1.0"
+    "minimatch": "11.0.10",
+    "cross-spawn": "7.1.2"
   },
   "allowScripts": {
     "@vscode/vsce-sign@2.1.1": true,

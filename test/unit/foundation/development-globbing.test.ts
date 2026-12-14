@@ -1,8 +1,10 @@
+import { execFile } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
+import { promisify } from 'node:util';
 
 import { ESLint } from 'eslint';
 import { glob, globStream, type GlobOptions } from 'glob';
@@ -10,10 +12,8 @@ import { Minimatch } from 'minimatch';
 import { afterEach, describe, expect, test } from 'vitest';
 
 const require = createRequire(import.meta.url);
-const lookupFiles = require('mocha/lib/cli/lookup-files.js') as (
-  pattern: string,
-  extensions: string[],
-) => string[];
+const execute = promisify(execFile);
+const mochaCli = require.resolve('mocha/bin/mocha.js');
 const TestExclude = require('test-exclude') as new (options: {
   cwd: string;
   include: string[];
@@ -98,12 +98,14 @@ describe('patched development globbing dependencies', () => {
   });
 
   test('Mocha discovery and coverage include/exclude globs retain their results', async () => {
+    const mochaPaths = ['test/a.test.js', 'test/nested/名前 space.test.js'];
+    const nonMatchingPath = 'test/nested/not-a-test.js';
     const root = await fixture([
       'src/entry.js',
       'src/nested/名前 space.js',
       'src/skip.js',
-      'test/a.test.js',
-      'test/nested/b.test.js',
+      ...mochaPaths,
+      nonMatchingPath,
     ]);
     const exclude = new TestExclude({
       cwd: root,
@@ -123,10 +125,26 @@ describe('patched development globbing dependencies', () => {
     expect(exclude.globSync().sort()).toEqual(expected);
     expect(await negatedExclude.glob()).toEqual(['src/nested/名前 space.js']);
     expect(negatedExclude.globSync()).toEqual(['src/nested/名前 space.js']);
-    expect(
-      lookupFiles(join(root, 'test', '**', '*.test.js'), ['js'])
-        .map((path) => relative(root, path).replaceAll('\\', '/'))
-        .sort(),
-    ).toEqual(['test/a.test.js', 'test/nested/b.test.js']);
+    for (const path of [...mochaPaths, nonMatchingPath]) {
+      await writeFile(
+        join(root, path),
+        `it(${JSON.stringify(path)}, () => { throw new Error('Discovery must not run tests'); });\n`,
+      );
+    }
+    const { stdout } = await execute(
+      process.execPath,
+      [
+        mochaCli,
+        '--no-config',
+        '--no-package',
+        '--dry-run',
+        '--reporter',
+        'json',
+        'test/**/*.test.js',
+      ],
+      { cwd: root, timeout: 10_000 },
+    );
+    const report = JSON.parse(stdout) as { tests: { title: string }[] };
+    expect(report.tests.map(({ title }) => title).sort()).toEqual(mochaPaths);
   });
 });

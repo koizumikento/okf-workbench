@@ -129,7 +129,7 @@ runtime dependency, installer permission, credential, or editor API requirement.
 tooling to Vitest 5 through its 2026-10-05 amendment; reviewed maintenance now pins
 Vitest `5.1.1` and `@vscode/vsce` `4.1.1`. The
 `@vscode/vsce` override references the exact direct dependency with `$@vscode/vsce`, so `ovsx`
-`1.4.0` uses the same reviewed packager instead of retaining the old dependency tree.
+`1.5.0` uses the same reviewed packager instead of retaining the old dependency tree.
 The three exact install-script decisions allow `@vscode/vsce-sign` `2.1.1` and esbuild
 `0.28.2`, and deny fsevents `2.3.3`. The signing helper's byte-unchanged installer copies
 its locked platform package first and retains the upstream npm-download fallback.
@@ -172,6 +172,15 @@ The 2026-12-07 maintenance refreshes the existing development-only overrides to
 reported by the full-tree audit. The npm lockfile changes only those two
 packages. The runtime dependency set, install-script policy, pinned toolchain,
 supported-editor floor, and release version are unchanged.
+
+The 2026-12-14 maintenance updates the development-only `@vscode/test-cli` to
+`0.0.16` (which resolves Mocha `12.0.3`) and `@types/node` to `24.19.5`. The
+globbing regression exercises Mocha's public CLI in dry-run mode instead of importing
+an internal lookup function. The Open VSX loopback test checks the locked CLI, the
+tagged job's version assertion, and retained VSIX upload and duplicate handling without
+using live credentials. Dependabot ignores only `@types/vscode` versions at `1.124.0`
+or above, matching the `1.123.0` API floor (ADR 0014); the existing `1.120.0` types
+pin and tested editor versions do not change.
 
 ## Source layout
 
@@ -871,8 +880,8 @@ duplicate, conditional, or failure-tolerating security command. The default Vite
 only `test/unit`, and the default Playwright config includes only `test/webview`; neither is counted
 as a substitute for the dedicated configs under `test/security`.
 
-Package with `@vscode/vsce` `4.0.x`. Validate and publish an already built VSIX with `ovsx`
-`1.2.x`. The root `package.json` keeps `"private": true` as an npm-registry publish guard; it does
+Package with `@vscode/vsce` `4.1.1`. Validate and publish an already built VSIX with `ovsx`
+`1.5.0`. The root `package.json` keeps `"private": true` as an npm-registry publish guard; it does
 not make the GitHub repository private and does not prevent an MIT-licensed VSIX from being
 submitted to Open VSX.
 
@@ -892,7 +901,7 @@ GitHub Release archives; they do not introduce another binary build.
 The repository secret `OPEN_VSX_TOKEN` is exposed only to `ovsx verify-pat straydog` and the
 subsequent `ovsx publish` step. Missing or invalid authorization fails closed. Pull requests,
 ordinary branch builds, the candidate build job, and the GitHub Release job do not receive the
-credential. The locked `ovsx` `1.4.0` command uses duplicate-safe retry behavior, while Open VSX
+credential. The locked `ovsx` `1.5.0` command uses duplicate-safe retry behavior, while Open VSX
 still treats a published version as immutable; changed bytes require a higher SemVer version and a
 new tag. The package-repository credential follows the same step-local boundary:
 `STRAY_TOOLS_TOKEN` and `TAP_REPO` are exposed only to the manifest push step, both are required,

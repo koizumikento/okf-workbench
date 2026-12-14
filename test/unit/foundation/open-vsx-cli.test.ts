@@ -8,6 +8,7 @@ import { promisify } from 'node:util';
 
 import { createVSIX } from '@vscode/vsce';
 import { expect, test } from 'vitest';
+import { parse } from 'yaml';
 
 const execute = promisify(execFile);
 const cli = fileURLToPath(new URL('../../../node_modules/ovsx/bin/ovsx', import.meta.url));
@@ -89,6 +90,19 @@ test('Open VSX CLI retains release argument and prepackaged-upload compatibility
     const manifest = JSON.parse(
       await readFile(new URL('../../../package.json', import.meta.url), 'utf8'),
     ) as { devDependencies: { ovsx: string } };
+    const workflow = parse(
+      await readFile(
+        new URL('../../../.github/workflows/open-vsx-release.yml', import.meta.url),
+        'utf8',
+      ),
+    ) as { jobs: { 'publish-openvsx': { steps: { run?: string }[] } } };
+    const versionCheck = 'test "$(./node_modules/.bin/ovsx --version)" = ';
+    expect(
+      workflow.jobs['publish-openvsx'].steps
+        .flatMap(({ run }) => run?.split('\n') ?? [])
+        .map((line) => line.trim())
+        .filter((line) => line.startsWith(versionCheck)),
+    ).toEqual([`${versionCheck}"${manifest.devDependencies.ovsx}"`]);
     expect((await run(['--version'])).stdout.trim()).toBe(manifest.devDependencies.ovsx);
     expect((await run(['publish', '--help'])).stdout).toContain('--skip-duplicate');
     expect((await run(['verify-pat', 'straydog'])).stdout).toContain('PAT valid');

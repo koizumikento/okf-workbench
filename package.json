@@ -439,7 +439,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/node": "24.19.4",
     "@types/vscode": "1.120.0",
     "@vscode/test-cli": "0.0.15",

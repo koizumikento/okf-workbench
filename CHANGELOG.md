@@ -5,7 +5,16 @@ All notable changes to OKF Workbench are documented in this file.
 The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and intends to use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) after the first public release.
 
-## 0.4.6 - 2026-12-21
+## 0.4.7 - 2026-12-21
+
+### Fixed
+
+- On Windows, concurrent bundle initialization no longer leaves a staging
+  directory when another initializer completes just before reservation.
+
+This release includes the changes in the unpublished 0.4.6 candidate below.
+
+## 0.4.6 - Unpublished
 
 ### Changed
 

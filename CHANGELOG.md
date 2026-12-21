@@ -19,7 +19,6 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 - Update the locked development dependency semver to 7.8.6.
 
-
 ## 0.4.5 - 2026-12-07
 
 ### Changed

@@ -820,7 +820,7 @@ function parseStagedExecutionAuthority() {
 async function assertStagedToolResolution() {
   const packageNames = [
     '@vscode/test-electron',
-    'agent-base',
+    'ora',
     'esbuild',
     'jszip',
     'playwright',

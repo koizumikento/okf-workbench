@@ -4,46 +4,49 @@
 
 OKF Workbench bundles the production packages listed below. The inventory is derived deterministically from the committed `package-lock.json` production dependency graph and the installed package manifests. Development-only dependencies are excluded.
 
-License classification is a release-engineering gate, not legal advice. `allowed` means the SPDX expression is on the repository permissive-license allowlist; any other classification requires resolution before packaging.
+License classification is a release-engineering gate, not legal advice. `allowed` means the SPDX expression or an explicitly reviewed license choice is on the repository permissive-license allowlist; any other classification requires resolution before packaging.
 
-Production package count: **79**
+Production package count: **82**
 
 <!-- prettier-ignore-start -->
 
 | Package | Version | License | Classification | Notice text |
 | --- | --- | --- | --- | --- |
-| [@babel/runtime](https://www.npmjs.com/package/%40babel/runtime/v/7.29.7) | 7.29.7 | MIT | allowed | [8f08c824b2bb](#notice-8f08c824b2bb54eda2b6ee6053d2eeed46877b3b7b2ef3f60fc2b9fa580f54b2) |
+| [@babel/runtime](https://www.npmjs.com/package/%40babel/runtime/v/7.29.20) | 7.29.20 | MIT | allowed | [8f08c824b2bb](#notice-8f08c824b2bb54eda2b6ee6053d2eeed46877b3b7b2ef3f60fc2b9fa580f54b2) |
 | [@tweenjs/tween.js](https://www.npmjs.com/package/%40tweenjs/tween.js/v/25.0.0) | 25.0.0 | MIT | allowed | [4018ec499542](#notice-4018ec49954249ccf1d7c978f10394903cd6f392b32e82d67212dceb63fe9847) |
 | [@types/debug](https://www.npmjs.com/package/%40types/debug/v/4.1.13) | 4.1.13 | MIT | allowed | [ff82c90f8494](#notice-ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310) |
 | [@types/mdast](https://www.npmjs.com/package/%40types/mdast/v/4.0.4) | 4.0.4 | MIT | allowed | [ff82c90f8494](#notice-ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310) |
 | [@types/ms](https://www.npmjs.com/package/%40types/ms/v/2.1.0) | 2.1.0 | MIT | allowed | [ff82c90f8494](#notice-ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310) |
+| [@types/trusted-types](https://www.npmjs.com/package/%40types/trusted-types/v/2.0.7) | 2.0.7 | MIT | allowed | [ff82c90f8494](#notice-ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310) |
 | [@types/unist](https://www.npmjs.com/package/%40types/unist/v/3.0.3) | 3.0.3 | MIT | allowed | [ff82c90f8494](#notice-ff82c90f84945c60601e96b43246009b9bc589f3ebe1cd8a0fd39a3520d8c310) |
-| [3d-force-graph](https://www.npmjs.com/package/3d-force-graph/v/1.80.3) | 1.80.3 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
+| [3d-force-graph](https://www.npmjs.com/package/3d-force-graph/v/1.81.0) | 1.81.0 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
 | [accessor-fn](https://www.npmjs.com/package/accessor-fn/v/1.5.3) | 1.5.3 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
 | [bail](https://www.npmjs.com/package/bail/v/2.0.2) | 2.0.2 | MIT | allowed | [c37a32dd1cd4](#notice-c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45) |
 | [character-entities](https://www.npmjs.com/package/character-entities/v/2.0.2) | 2.0.2 | MIT | allowed | [c37a32dd1cd4](#notice-c37a32dd1cd44e7b68afdf88cb45eb2c4028574f7d894c720371d5688f73ef45) |
-| [d3-array](https://www.npmjs.com/package/d3-array/v/3.2.4) | 3.2.4 | ISC | allowed | [f57e3a2cabf2](#notice-f57e3a2cabf2b43ab2fc942a8e9f4b38366ab0d1f859c6439b1fb69e80d9af73) |
+| [d3-array](https://www.npmjs.com/package/d3-array/v/3.2.5) | 3.2.5 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
 | [d3-binarytree](https://www.npmjs.com/package/d3-binarytree/v/1.0.2) | 1.0.2 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
-| [d3-color](https://www.npmjs.com/package/d3-color/v/3.1.0) | 3.1.0 | ISC | allowed | [4f4f9997e3d9](#notice-4f4f9997e3d96636b08171484bf3e2b5a8a46745e2b0dd4d4f86b0e5cfa632e8) |
-| [d3-dispatch](https://www.npmjs.com/package/d3-dispatch/v/3.0.1) | 3.0.1 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [d3-force-3d](https://www.npmjs.com/package/d3-force-3d/v/3.0.6) | 3.0.6 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
-| [d3-format](https://www.npmjs.com/package/d3-format/v/3.1.2) | 3.1.2 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
-| [d3-interpolate](https://www.npmjs.com/package/d3-interpolate/v/3.0.1) | 3.0.1 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
+| [d3-color](https://www.npmjs.com/package/d3-color/v/3.1.1) | 3.1.1 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-dispatch](https://www.npmjs.com/package/d3-dispatch/v/3.0.2) | 3.0.2 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-force-3d](https://www.npmjs.com/package/d3-force-3d/v/3.0.8) | 3.0.8 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
+| [d3-format](https://www.npmjs.com/package/d3-format/v/3.1.3) | 3.1.3 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-interpolate](https://www.npmjs.com/package/d3-interpolate/v/3.0.2) | 3.0.2 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
 | [d3-octree](https://www.npmjs.com/package/d3-octree/v/1.1.0) | 1.1.0 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
-| [d3-quadtree](https://www.npmjs.com/package/d3-quadtree/v/3.0.1) | 3.0.1 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [d3-scale](https://www.npmjs.com/package/d3-scale/v/4.0.2) | 4.0.2 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [d3-scale-chromatic](https://www.npmjs.com/package/d3-scale-chromatic/v/3.1.0) | 3.1.0 | ISC | allowed | [1549638d9e45](#notice-1549638d9e45cf99379d6e71aa706583e5952cd875a26a02f58c9b26499c94e9) |
-| [d3-selection](https://www.npmjs.com/package/d3-selection/v/3.0.0) | 3.0.0 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [d3-time](https://www.npmjs.com/package/d3-time/v/3.1.0) | 3.1.0 | ISC | allowed | [4f4f9997e3d9](#notice-4f4f9997e3d96636b08171484bf3e2b5a8a46745e2b0dd4d4f86b0e5cfa632e8) |
-| [d3-time-format](https://www.npmjs.com/package/d3-time-format/v/4.1.0) | 4.1.0 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [d3-timer](https://www.npmjs.com/package/d3-timer/v/3.0.1) | 3.0.1 | ISC | allowed | [6019bf345195](#notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1) |
-| [data-bind-mapper](https://www.npmjs.com/package/data-bind-mapper/v/1.0.3) | 1.0.3 | MIT | allowed | [bd998d5fb70f](#notice-bd998d5fb70f950007b0a0ca73bd6ecbe02ee8b398eef6ec2ac98cc1472613d8) |
+| [d3-quadtree](https://www.npmjs.com/package/d3-quadtree/v/3.0.2) | 3.0.2 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-scale](https://www.npmjs.com/package/d3-scale/v/4.0.3) | 4.0.3 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-scale-chromatic](https://www.npmjs.com/package/d3-scale-chromatic/v/3.1.1) | 3.1.1 | ISC | allowed | [e84e731e94f1](#notice-e84e731e94f1ce9949fa01c354b02ad7f3d61baeaab8b35f34d18da06918f67a) |
+| [d3-selection](https://www.npmjs.com/package/d3-selection/v/3.0.1) | 3.0.1 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-time](https://www.npmjs.com/package/d3-time/v/3.1.1) | 3.1.1 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-time-format](https://www.npmjs.com/package/d3-time-format/v/4.1.1) | 4.1.1 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [d3-timer](https://www.npmjs.com/package/d3-timer/v/3.0.2) | 3.0.2 | ISC | allowed | [9fe3e95ca3e8](#notice-9fe3e95ca3e8ef778fc93263946e9c4e8a10ff3afe9c3333f54402bb99079bc1) |
+| [data-bind-mapper](https://www.npmjs.com/package/data-bind-mapper/v/1.0.4) | 1.0.4 | MIT | allowed | [bd998d5fb70f](#notice-bd998d5fb70f950007b0a0ca73bd6ecbe02ee8b398eef6ec2ac98cc1472613d8) |
 | [debug](https://www.npmjs.com/package/debug/v/4.4.3) | 4.4.3 | MIT | allowed | [d9e5aa2747f3](#notice-d9e5aa2747f30eae5b2e977871c30b8638266900c131efa16e4caa844e89402e) |
 | [decode-named-character-reference](https://www.npmjs.com/package/decode-named-character-reference/v/1.3.0) | 1.3.0 | MIT | allowed | [ea559213e0e9](#notice-ea559213e0e927a249bd60f4f6a27d1a272fb5d38d2babbd723099c66a17c5af) |
 | [dequal](https://www.npmjs.com/package/dequal/v/2.0.3) | 2.0.3 | MIT | allowed | [d0a8e5996a99](#notice-d0a8e5996a99e9ea88093954e45ab673905d5fdc2d243e45622bc5ff1cf35f36) |
 | [devlop](https://www.npmjs.com/package/devlop/v/1.1.0) | 1.1.0 | MIT | allowed | [189cbd7c4b22](#notice-189cbd7c4b2289a2fae63d7038486b9a79a908d0230d28be2ac949f758e4c602) |
+| [dompurify](https://www.npmjs.com/package/dompurify/v/3.5.1) | 3.5.1 | Apache-2.0 (selected from MPL-2.0 OR Apache-2.0) | allowed | [283ea6cc2997](#notice-283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b) |
 | [extend](https://www.npmjs.com/package/extend/v/3.0.2) | 3.0.2 | MIT | allowed | [b079b743d39a](#notice-b079b743d39aa52411eafb06b1519ae4a9992a890b8dbad1dc756a3cc6a37408) |
-| [float-tooltip](https://www.npmjs.com/package/float-tooltip/v/1.7.5) | 1.7.5 | MIT | allowed | [ad23b6bb1f86](#notice-ad23b6bb1f86b6d0817c513462281c97508fd5644225e98d8f05dcbdcfe60cf4) |
+| [float-tooltip](https://www.npmjs.com/package/float-tooltip/v/1.8.1) | 1.8.1 | MIT | allowed | [ad23b6bb1f86](#notice-ad23b6bb1f86b6d0817c513462281c97508fd5644225e98d8f05dcbdcfe60cf4) |
+| [index-array-by](https://www.npmjs.com/package/index-array-by/v/1.4.2) | 1.4.2 | MIT | allowed | [5967364072de](#notice-5967364072de20065a45da9bad41756fb2080a8a6363e62be2df779bd1b8744d) |
 | [internmap](https://www.npmjs.com/package/internmap/v/2.0.3) | 2.0.3 | ISC | allowed | [f4bb8f655fdb](#notice-f4bb8f655fdb4d119878a0eea6dfcb871da509d83baa7426794f7c70b9bb9d46) |
 | [is-plain-obj](https://www.npmjs.com/package/is-plain-obj/v/4.1.0) | 4.1.0 | MIT | allowed | [1529f88b3675](#notice-1529f88b3675095087120854c6fa2cc1113ab2da2f88c4f6aa4ffe52e98ef81b) |
 | [kapsule](https://www.npmjs.com/package/kapsule/v/1.16.3) | 1.16.3 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
@@ -79,11 +82,11 @@ Production package count: **79**
 | [ngraph.merge](https://www.npmjs.com/package/ngraph.merge/v/1.0.0) | 1.0.0 | MIT | allowed | [48203a467a2e](#notice-48203a467a2ec43d866be41f986d8ddf4ffff8c3c2a2a997d586718c11aa7819) |
 | [ngraph.random](https://www.npmjs.com/package/ngraph.random/v/1.2.0) | 1.2.0 | BSD-3-Clause | allowed | [dffec1524f46](#notice-dffec1524f46db2535a0eb6ff27929181d5414a00ae5a397fd8e248e94bd84d9) |
 | [polished](https://www.npmjs.com/package/polished/v/4.3.1) | 4.3.1 | MIT | allowed | [d0048831123c](#notice-d0048831123ceb9f3159854a5eb310ce42673ab6de94c0b0fdcca91fc1221bab) |
-| [preact](https://www.npmjs.com/package/preact/v/10.29.7) | 10.29.7 | MIT | allowed | [ecc934075c78](#notice-ecc934075c786ff5a83b109f49b32b1efb57cd99410e194e15b01dc144dc7fd5) |
+| [preact](https://www.npmjs.com/package/preact/v/11.3.0) | 11.3.0 | MIT | allowed | [ecc934075c78](#notice-ecc934075c786ff5a83b109f49b32b1efb57cd99410e194e15b01dc144dc7fd5) |
 | [remark-parse](https://www.npmjs.com/package/remark-parse/v/11.0.0) | 11.0.0 | MIT | allowed | [f78777570e32](#notice-f78777570e325f82b885c1f8ec8ee15009beb786b97ef054fa4007781c9d4e1c) |
-| [three](https://www.npmjs.com/package/three/v/0.185.1) | 0.185.1 | MIT | allowed | [e981c93a41a4](#notice-e981c93a41a4ee2785c1ca73b9f0b66959fcb014d9b8a85fb6155aaffd0eaae7) |
-| [three-forcegraph](https://www.npmjs.com/package/three-forcegraph/v/1.43.4) | 1.43.4 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
-| [three-render-objects](https://www.npmjs.com/package/three-render-objects/v/1.42.0) | 1.42.0 | MIT | allowed | [5967364072de](#notice-5967364072de20065a45da9bad41756fb2080a8a6363e62be2df779bd1b8744d) |
+| [three](https://www.npmjs.com/package/three/v/0.187.0) | 0.187.0 | MIT | allowed | [e981c93a41a4](#notice-e981c93a41a4ee2785c1ca73b9f0b66959fcb014d9b8a85fb6155aaffd0eaae7) |
+| [three-forcegraph](https://www.npmjs.com/package/three-forcegraph/v/1.44.1) | 1.44.1 | MIT | allowed | [c81e08f2a436](#notice-c81e08f2a4364d08611c888e00017d1000168d4a6991b2df34ccec52e71c84a5) |
+| [three-render-objects](https://www.npmjs.com/package/three-render-objects/v/1.46.0) | 1.46.0 | MIT | allowed | [5967364072de](#notice-5967364072de20065a45da9bad41756fb2080a8a6363e62be2df779bd1b8744d) |
 | [tinycolor2](https://www.npmjs.com/package/tinycolor2/v/1.6.0) | 1.6.0 | MIT | allowed | [c6cb470a9ba0](#notice-c6cb470a9ba0a50d57611aeec1f31da609c5aefdbee8eac7f289bcb0e30625fa) |
 | [trough](https://www.npmjs.com/package/trough/v/2.2.0) | 2.2.0 | MIT | allowed | [e1da326aaf68](#notice-e1da326aaf68bf80fcd24c35117d2dcce33ff0c8bd49704a52d255774f9654f6) |
 | [unified](https://www.npmjs.com/package/unified/v/11.0.5) | 11.0.5 | MIT | allowed | [e453dafb35c9](#notice-e453dafb35c9b3cb911a8d2f1a0b37526ee15d1bc21cfc689756bed25e9483b8) |
@@ -152,45 +155,6 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-</pre>
-
-<a id="notice-1549638d9e45cf99379d6e71aa706583e5952cd875a26a02f58c9b26499c94e9"></a>
-
-### 1549638d9e45
-
-Packages: `d3-scale-chromatic@3.1.0`
-
-Source files: `node_modules/d3-scale-chromatic/LICENSE`
-
-<pre>
-Copyright 2010-2024 Mike Bostock
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-
-Apache-Style Software License for ColorBrewer software and ColorBrewer Color Schemes
-
-Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use
-this file except in compliance with the License. You may obtain a copy of the
-License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software distributed
-under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied. See the License for the
-specific language governing permissions and limitations under the License.
 </pre>
 
 <a id="notice-189cbd7c4b2289a2fae63d7038486b9a79a908d0230d28be2ac949f758e4c602"></a>
@@ -284,6 +248,218 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 </pre>
 
+<a id="notice-283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"></a>
+
+### 283ea6cc2997
+
+Packages: `dompurify@3.5.1`
+
+Source files: `node_modules/dompurify/LICENSE`
+
+<pre>
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre>
+
 <a id="notice-4018ec49954249ccf1d7c978f10394903cd6f392b32e82d67212dceb63fe9847"></a>
 
 ### 4018ec499542
@@ -350,37 +526,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-<a id="notice-4f4f9997e3d96636b08171484bf3e2b5a8a46745e2b0dd4d4f86b0e5cfa632e8"></a>
-
-### 4f4f9997e3d9
-
-Packages: `d3-color@3.1.0`, `d3-time@3.1.0`
-
-Source files: `node_modules/d3-color/LICENSE`, `node_modules/d3-time/LICENSE`
-
-<pre>
-Copyright 2010-2022 Mike Bostock
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-</pre>
-
 <a id="notice-5967364072de20065a45da9bad41756fb2080a8a6363e62be2df779bd1b8744d"></a>
 
 ### 5967364072de
 
-Packages: `three-render-objects@1.42.0`
+Packages: `index-array-by@1.4.2`, `three-render-objects@1.46.0`
 
-Source files: `node_modules/three-render-objects/LICENSE`
+Source files: `node_modules/index-array-by/LICENSE`, `node_modules/three-render-objects/LICENSE`
 
 <pre>
 MIT License
@@ -406,35 +558,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
 
-<a id="notice-6019bf3451952141c4561a8a814c965b71166df316a8c7f3f435f090b3c329c1"></a>
-
-### 6019bf345195
-
-Packages: `d3-dispatch@3.0.1`, `d3-interpolate@3.0.1`, `d3-quadtree@3.0.1`, `d3-scale@4.0.2`, `d3-selection@3.0.0`, `d3-time-format@4.1.0`, `d3-timer@3.0.1`
-
-Source files: `node_modules/d3-dispatch/LICENSE`, `node_modules/d3-interpolate/LICENSE`, `node_modules/d3-quadtree/LICENSE`, `node_modules/d3-scale/LICENSE`, `node_modules/d3-selection/LICENSE`, `node_modules/d3-time-format/LICENSE`, `node_modules/d3-timer/LICENSE`
-
-<pre>
-Copyright 2010-2021 Mike Bostock
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-</pre>
-
 <a id="notice-8f08c824b2bb54eda2b6ee6053d2eeed46877b3b7b2ef3f60fc2b9fa580f54b2"></a>
 
 ### 8f08c824b2bb
 
-Packages: `@babel/runtime@7.29.7`
+Packages: `@babel/runtime@7.29.20`
 
 Source files: `node_modules/@babel/runtime/LICENSE`
 
@@ -467,9 +595,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### 9fe3e95ca3e8
 
-Packages: `d3-format@3.1.2`
+Packages: `d3-array@3.2.5`, `d3-color@3.1.1`, `d3-dispatch@3.0.2`, `d3-format@3.1.3`, `d3-interpolate@3.0.2`, `d3-quadtree@3.0.2`, `d3-scale@4.0.3`, `d3-selection@3.0.1`, `d3-time-format@4.1.1`, `d3-time@3.1.1`, `d3-timer@3.0.2`
 
-Source files: `node_modules/d3-format/LICENSE`
+Source files: `node_modules/d3-array/LICENSE`, `node_modules/d3-color/LICENSE`, `node_modules/d3-dispatch/LICENSE`, `node_modules/d3-format/LICENSE`, `node_modules/d3-interpolate/LICENSE`, `node_modules/d3-quadtree/LICENSE`, `node_modules/d3-scale/LICENSE`, `node_modules/d3-selection/LICENSE`, `node_modules/d3-time-format/LICENSE`, `node_modules/d3-time/LICENSE`, `node_modules/d3-timer/LICENSE`
 
 <pre>
 Copyright 2010-2026 Mike Bostock
@@ -491,7 +619,7 @@ THIS SOFTWARE.
 
 ### ad23b6bb1f86
 
-Packages: `float-tooltip@1.7.5`
+Packages: `float-tooltip@1.8.1`
 
 Source files: `node_modules/float-tooltip/LICENSE`
 
@@ -556,7 +684,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### bd998d5fb70f
 
-Packages: `data-bind-mapper@1.0.3`
+Packages: `data-bind-mapper@1.0.4`
 
 Source files: `node_modules/data-bind-mapper/LICENSE`
 
@@ -690,7 +818,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### c81e08f2a436
 
-Packages: `3d-force-graph@1.80.3`, `accessor-fn@1.5.3`, `d3-binarytree@1.0.2`, `d3-force-3d@3.0.6`, `d3-octree@1.1.0`, `kapsule@1.16.3`, `three-forcegraph@1.43.4`
+Packages: `3d-force-graph@1.81.0`, `accessor-fn@1.5.3`, `d3-binarytree@1.0.2`, `d3-force-3d@3.0.8`, `d3-octree@1.1.0`, `kapsule@1.16.3`, `three-forcegraph@1.44.1`
 
 Source files: `node_modules/3d-force-graph/LICENSE`, `node_modules/accessor-fn/LICENSE`, `node_modules/d3-binarytree/LICENSE`, `node_modules/d3-force-3d/LICENSE`, `node_modules/d3-octree/LICENSE`, `node_modules/kapsule/LICENSE`, `node_modules/three-forcegraph/LICENSE`
 
@@ -1009,6 +1137,45 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </pre>
 
+<a id="notice-e84e731e94f1ce9949fa01c354b02ad7f3d61baeaab8b35f34d18da06918f67a"></a>
+
+### e84e731e94f1
+
+Packages: `d3-scale-chromatic@3.1.1`
+
+Source files: `node_modules/d3-scale-chromatic/LICENSE`
+
+<pre>
+Copyright 2010-2026 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+Apache-Style Software License for ColorBrewer software and ColorBrewer Color Schemes
+
+Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+</pre>
+
 <a id="notice-e91069c31b4e4daee9db0e946308531fe585f091b655bb68fee44a83830ab9b6"></a>
 
 ### e91069c31b4e
@@ -1045,7 +1212,7 @@ SOFTWARE.
 
 ### e981c93a41a4
 
-Packages: `three@0.185.1`
+Packages: `three@0.187.0`
 
 Source files: `node_modules/three/LICENSE`
 
@@ -1110,7 +1277,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### ecc934075c78
 
-Packages: `preact@10.29.7`
+Packages: `preact@11.3.0`
 
 Source files: `node_modules/preact/LICENSE`
 
@@ -1162,30 +1329,6 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 </pre>
 
-<a id="notice-f57e3a2cabf2b43ab2fc942a8e9f4b38366ab0d1f859c6439b1fb69e80d9af73"></a>
-
-### f57e3a2cabf2
-
-Packages: `d3-array@3.2.4`
-
-Source files: `node_modules/d3-array/LICENSE`
-
-<pre>
-Copyright 2010-2023 Mike Bostock
-
-Permission to use, copy, modify, and/or distribute this software for any purpose
-with or without fee is hereby granted, provided that the above copyright notice
-and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
-FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
-OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
-TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
-THIS SOFTWARE.
-</pre>
-
 <a id="notice-f78777570e325f82b885c1f8ec8ee15009beb786b97ef054fa4007781c9d4e1c"></a>
 
 ### f78777570e32
@@ -1222,9 +1365,9 @@ THE SOFTWARE.
 
 ### ff82c90f8494
 
-Packages: `@types/debug@4.1.13`, `@types/mdast@4.0.4`, `@types/ms@2.1.0`, `@types/unist@3.0.3`
+Packages: `@types/debug@4.1.13`, `@types/mdast@4.0.4`, `@types/ms@2.1.0`, `@types/trusted-types@2.0.7`, `@types/unist@3.0.3`
 
-Source files: `node_modules/@types/debug/LICENSE`, `node_modules/@types/mdast/LICENSE`, `node_modules/@types/ms/LICENSE`, `node_modules/@types/unist/LICENSE`
+Source files: `node_modules/@types/debug/LICENSE`, `node_modules/@types/mdast/LICENSE`, `node_modules/@types/ms/LICENSE`, `node_modules/@types/trusted-types/LICENSE`, `node_modules/@types/unist/LICENSE`
 
 <pre>
 MIT License

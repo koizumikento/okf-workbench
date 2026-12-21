@@ -222,7 +222,15 @@ async function buildInventory() {
     }
     const installedManifest = JSON.parse(await readFile(installedManifestPath, 'utf8'));
     const license = installedManifest.license ?? lockMetadata.license;
-    const classification = classifyLicense(license);
+    // Use the reviewed Apache option only for this exact dual-licensed artifact.
+    const useDomPurifyApache =
+      packagePath === 'node_modules/dompurify' &&
+      installedManifest.name === 'dompurify' &&
+      installedManifest.version === '3.5.1' &&
+      lockMetadata.version === '3.5.1' &&
+      license === '(MPL-2.0 OR Apache-2.0)' &&
+      installedManifest.license === lockMetadata.license;
+    const classification = classifyLicense(useDomPurifyApache ? 'Apache-2.0' : license);
     if (classification !== 'allowed') {
       recordFailure(
         `${installedManifest.name ?? packagePath}@${installedManifest.version ?? lockMetadata.version ?? 'unknown'} has ${classification} license metadata: ${String(license ?? '(missing)')}.`,
@@ -270,9 +278,20 @@ async function buildInventory() {
       }
     }
 
+    if (
+      useDomPurifyApache &&
+      !textReferences.includes('283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b')
+    ) {
+      recordFailure('DOMPurify 3.5.1 is missing the reviewed Apache-2.0 license text.');
+    }
+
     inventory.push({
       classification,
-      license: typeof license === 'string' ? license : '(missing)',
+      license: useDomPurifyApache
+        ? 'Apache-2.0 (selected from MPL-2.0 OR Apache-2.0)'
+        : typeof license === 'string'
+          ? license
+          : '(missing)',
       name: installedManifest.name ?? packagePath.replace(/^node_modules\//u, ''),
       packagePath,
       textReferences: [...new Set(textReferences)].sort(),
@@ -308,7 +327,7 @@ function renderNotices(inventory, textBlocks) {
     '',
     'OKF Workbench bundles the production packages listed below. The inventory is derived deterministically from the committed `package-lock.json` production dependency graph and the installed package manifests. Development-only dependencies are excluded.',
     '',
-    'License classification is a release-engineering gate, not legal advice. `allowed` means the SPDX expression is on the repository permissive-license allowlist; any other classification requires resolution before packaging.',
+    'License classification is a release-engineering gate, not legal advice. `allowed` means the SPDX expression or an explicitly reviewed license choice is on the repository permissive-license allowlist; any other classification requires resolution before packaging.',
     '',
     `Production package count: **${inventory.length}**`,
     '',

@@ -1684,18 +1684,8 @@ fn apply_missing_root_plan_windows_with_staging_name_and_hook(
     }
     let final_path = anchor.join(first);
     let staging_path = anchor.join(staging_name);
-    for path in [&final_path, &staging_path] {
-        match fs::symlink_metadata(path) {
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Ok(_) => {
-                return Err(format!(
-                    "root publication entry {} appeared after planning; no changes were written",
-                    path.display()
-                ));
-            }
-            Err(error) => return Err(format!("cannot preflight root publication: {error}")),
-        }
-    }
+    preflight_windows_root_publication_entry(&final_path)?;
+    preflight_windows_root_publication_entry(&staging_path)?;
     let parent_handle = handle
         .locks
         .last()
@@ -1714,6 +1704,8 @@ fn apply_missing_root_plan_windows_with_staging_name_and_hook(
                 .to_owned(),
         );
     }
+    // A preceding initializer can publish between our first check and successful reservation.
+    recheck_windows_root_destination(&final_path, &staging_handle)?;
     let mut staged_root = staging_path.clone();
     let mut staged_directory_paths = HashSet::new();
     let mut staged_directory_locks = Vec::new();
@@ -1787,6 +1779,32 @@ fn apply_missing_root_plan_windows_with_staging_name_and_hook(
             "cannot atomically publish the complete new root; concurrent content was preserved and bounded staging remains for inspection: {error}"
         )
     })
+}
+
+#[cfg(windows)]
+fn preflight_windows_root_publication_entry(path: &Path) -> Result<(), String> {
+    match fs::symlink_metadata(path) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Ok(_) => Err(format!(
+            "root publication entry {} appeared after planning; no changes were written",
+            path.display()
+        )),
+        Err(error) => Err(format!("cannot preflight root publication: {error}")),
+    }
+}
+
+#[cfg(windows)]
+fn recheck_windows_root_destination(final_path: &Path, empty_staging: &File) -> Result<(), String> {
+    if let Err(primary) = preflight_windows_root_publication_entry(final_path) {
+        // Dispose only the new, still-empty reservation by handle. Never clean a staging path.
+        return match dispose_windows_handle(empty_staging) {
+            Ok(()) => Err(primary),
+            Err(cleanup) => Err(format!(
+                "{primary}; additionally, the empty staging reservation could not be removed: {cleanup}"
+            )),
+        };
+    }
+    Ok(())
 }
 
 #[cfg(windows)]
@@ -4219,6 +4237,28 @@ mod tests {
             assert!(!hook_called.get());
             assert_eq!(fs::read_dir(directory.path()).unwrap().count(), 0);
         }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn reserved_root_recheck_preserves_completed_bundle_and_releases_empty_stage() {
+        let directory = tempdir().unwrap();
+        let root = directory.path().join("bundle");
+        let parent = open_windows_directory_lock(directory.path()).unwrap();
+        fs::create_dir(&root).unwrap();
+        fs::write(root.join("index.md"), "completed bundle").unwrap();
+
+        let staging_name = windows_root_staging_name();
+        let staging = create_windows_directory_rename_handle(&parent, staging_name).unwrap();
+        let error = recheck_windows_root_destination(&root, &staging).unwrap_err();
+        assert!(error.contains("appeared after planning"), "{error}");
+        drop(staging);
+
+        assert!(!directory.path().join(staging_name).exists());
+        assert_eq!(
+            fs::read_to_string(root.join("index.md")).unwrap(),
+            "completed bundle"
+        );
     }
 
     #[cfg(any(target_os = "linux", target_os = "macos", windows))]

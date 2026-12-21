@@ -5,6 +5,20 @@ All notable changes to OKF Workbench are documented in this file.
 The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and intends to use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) after the first public release.
 
+## 0.4.6 - 2026-12-21
+
+### Changed
+
+- Update the 3D graph renderer to 3d-force-graph 1.81.0 and include the selected
+  Apache 2.0 license and attribution for DOMPurify 3.5.1 in the distributed VSIX.
+- Refresh Playwright, Prettier, typescript-eslint, and VS Code test tooling.
+- Stabilize camera tests by waiting for the browser module to initialize. Keep the
+  VS Code 1.123 API floor unchanged.
+
+### Security
+
+- Update the locked development dependency semver to 7.8.6.
+
 ## 0.4.5 - 2026-12-07
 
 ### Changed

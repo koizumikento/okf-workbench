@@ -9,6 +9,7 @@ test('camera toolbar, help, shortcuts, and selected-node focus share renderer ac
   await page.setContent('<!doctype html><html><body><main id="root"></main></body></html>');
   await page.addStyleTag({ path: 'dist/webview/main.css' });
   await page.addScriptTag({ content: await getCameraHarnessBundle(), type: 'module' });
+  await page.waitForFunction(() => '__okfCameraHarness' in globalThis);
   await page.evaluate(() => {
     const cameraGlobal = globalThis as typeof globalThis & {
       __okfCameraHarness?: {
@@ -129,6 +130,7 @@ test('wheel boundary distinguishes mouse zoom, trackpad pan, and pinch zoom', as
     '<!doctype html><html><body><div id="outside"></div><div id="mouse"></div><div id="trackpad"></div><div id="pinch"></div></body></html>',
   );
   await page.addScriptTag({ content: await getCameraHarnessBundle(), type: 'module' });
+  await page.waitForFunction(() => '__okfCameraHarness' in globalThis);
 
   const result = await page.evaluate(() => {
     const cameraGlobal = globalThis as typeof globalThis & {

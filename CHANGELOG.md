@@ -9,6 +9,9 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ### Changed
 
+- Reduce workspace refresh latency by serializing typed OKF core responses
+  directly, without rebuilding the entire inspection as an intermediate JSON tree, and skip
+  YAML syntax scans when their required literal markers are absent.
 - Update the local 3D graph renderer to 3d-force-graph 1.81.9 and regenerate
   the corresponding production third-party notices.
 - Update development-only typescript-eslint to 8.77.0. Preserve the VS Code

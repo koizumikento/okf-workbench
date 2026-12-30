@@ -86,11 +86,11 @@ fn default_bundle_path() -> Value {
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CoreResponse {
+pub struct CoreResponse<T = Value> {
     pub abi_version: u32,
     pub core_version: &'static str,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub result: Option<Value>,
+    pub result: Option<T>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<CoreErrorBody>,
 }
@@ -100,32 +100,6 @@ pub struct CoreResponse {
 pub struct CoreErrorBody {
     pub code: &'static str,
     pub message: String,
-}
-
-impl CoreResponse {
-    fn success<T: Serialize>(value: T) -> Self {
-        match serde_json::to_value(value) {
-            Ok(result) => Self {
-                abi_version: ABI_VERSION,
-                core_version: CORE_VERSION,
-                result: Some(result),
-                error: None,
-            },
-            Err(error) => Self::failure("serialization-failed", error.to_string()),
-        }
-    }
-
-    fn failure(code: &'static str, message: impl Into<String>) -> Self {
-        Self {
-            abi_version: ABI_VERSION,
-            core_version: CORE_VERSION,
-            result: None,
-            error: Some(CoreErrorBody {
-                code,
-                message: message.into(),
-            }),
-        }
-    }
 }
 
 #[derive(Debug, Serialize)]
@@ -150,20 +124,20 @@ pub fn dispatch_json(request_json: &str) -> String {
         Ok(request) => request,
         Err(error) => {
             if graph_request_has_invalid_revision(request_json) {
-                return serialize_response(CoreResponse::failure(
+                return serialize_failure(
                     "graph-resource-limit",
                     "The graph revision must be a non-negative safe integer.",
-                ));
+                );
             }
-            return serialize_response(CoreResponse::failure(
+            return serialize_failure(
                 "invalid-request",
                 format!("The OKF core request is invalid: {error}"),
-            ));
+            );
         }
     };
 
-    let response = match request {
-        CoreRequest::Metadata => CoreResponse::success(Metadata {
+    match request {
+        CoreRequest::Metadata => serialize_success(Metadata {
             abi_version: ABI_VERSION,
             core_version: CORE_VERSION,
             capabilities: [
@@ -179,15 +153,15 @@ pub fn dispatch_json(request_json: &str) -> String {
         }),
         CoreRequest::Inspect(input) => {
             if validation::parse_reference_time(&input.now).is_none() {
-                return serialize_response(CoreResponse::failure(
+                return serialize_failure(
                     "invalid-request",
                     "ValidationOptions.now must be a valid Date or ISO date-time string.",
-                ));
+                );
             }
             let mut bundle = parse_bundle(input.bundle);
             bundle.failures.extend(input.failures);
             if let Some(message) = graph::inspect_prevalidation_graph_error(&bundle) {
-                return serialize_response(CoreResponse::failure("graph-resource-limit", message));
+                return serialize_failure("graph-resource-limit", message);
             }
             bundle.failures.sort_by(|left, right| {
                 compare_utf16(&left.bundle_path, &right.bundle_path)
@@ -199,45 +173,42 @@ pub fn dispatch_json(request_json: &str) -> String {
             let graph = match build_graph_payload_checked(&bundle) {
                 Ok(graph) => graph,
                 Err(message) => {
-                    return serialize_response(CoreResponse::failure(
-                        "graph-resource-limit",
-                        message,
-                    ));
+                    return serialize_failure("graph-resource-limit", message);
                 }
             };
-            CoreResponse::success(Inspection {
+            serialize_success(Inspection {
                 bundle,
                 findings,
                 graph,
             })
         }
-        CoreRequest::Parse(input) => CoreResponse::success(parse_bundle(input)),
+        CoreRequest::Parse(input) => serialize_success(parse_bundle(input)),
         CoreRequest::Validate(input) => {
             if validation::parse_reference_time(&input.now).is_none() {
-                CoreResponse::failure(
+                serialize_failure(
                     "invalid-request",
                     "ValidationOptions.now must be a valid Date or ISO date-time string.",
                 )
             } else {
-                CoreResponse::success(validate_bundle(&input.bundle, &input.now))
+                serialize_success(validate_bundle(&input.bundle, &input.now))
             }
         }
         CoreRequest::Graph(input) => {
             let bundle = parse_bundle(input);
             match build_graph_payload_checked(&bundle) {
-                Ok(graph) => CoreResponse::success(graph),
-                Err(message) => CoreResponse::failure("graph-resource-limit", message),
+                Ok(graph) => serialize_success(graph),
+                Err(message) => serialize_failure("graph-resource-limit", message),
             }
         }
         CoreRequest::RenderBundle(input) => {
             match bundle_preset_files_checked(input.preset, &input.timestamp) {
-                Ok(files) => CoreResponse::success(files),
-                Err(message) => CoreResponse::failure("invalid-request", message),
+                Ok(files) => serialize_success(files),
+                Err(message) => serialize_failure("invalid-request", message),
             }
         }
         CoreRequest::RenderConcept(input) => match concept_template_file_checked(&input) {
-            Ok(file) => CoreResponse::success(file),
-            Err(message) => CoreResponse::failure("unsafe-relative-path", message),
+            Ok(file) => serialize_success(file),
+            Err(message) => serialize_failure("unsafe-relative-path", message),
         },
         CoreRequest::RenderIndexes(input) => {
             let mut bundle = parse_bundle(input.bundle);
@@ -246,7 +217,7 @@ pub fn dispatch_json(request_json: &str) -> String {
                 // existing-index set and leaves collision/merge handling to its caller.
                 bundle.reserved_documents.clear();
             }
-            CoreResponse::success(index_files(&bundle, input.mode))
+            serialize_success(index_files(&bundle, input.mode))
         }
         CoreRequest::RenderAgent(input) => {
             let rendered = match input.bundle_path {
@@ -262,16 +233,15 @@ pub fn dispatch_json(request_json: &str) -> String {
                 _ => Err("A non-empty relative path is required.".to_owned()),
             };
             match rendered {
-                Ok(files) => CoreResponse::success(files),
-                Err(message) => CoreResponse::failure("unsafe-relative-path", message),
+                Ok(files) => serialize_success(files),
+                Err(message) => serialize_failure("unsafe-relative-path", message),
             }
         }
         CoreRequest::Migrate(input) => match migrate_bundle(input) {
-            Ok(plan) => CoreResponse::success(plan),
-            Err(message) => CoreResponse::failure("migration-refused", message),
+            Ok(plan) => serialize_success(plan),
+            Err(message) => serialize_failure("migration-refused", message),
         },
-    };
-    serialize_response(response)
+    }
 }
 
 fn graph_request_has_invalid_revision(request_json: &str) -> bool {
@@ -329,7 +299,29 @@ fn compare_utf16(left: &str, right: &str) -> std::cmp::Ordering {
     left.encode_utf16().cmp(right.encode_utf16())
 }
 
-fn serialize_response(response: CoreResponse) -> String {
+/// Serialize the typed result directly into the versioned JSON envelope. This avoids
+/// materializing a second, complete serde_json::Value tree for large inspections.
+fn serialize_success<T: Serialize>(result: T) -> String {
+    let response = CoreResponse {
+        abi_version: ABI_VERSION,
+        core_version: CORE_VERSION,
+        result: Some(result),
+        error: None,
+    };
+    serde_json::to_string(&response)
+        .unwrap_or_else(|error| serialize_failure("serialization-failed", error.to_string()))
+}
+
+fn serialize_failure(code: &'static str, message: impl Into<String>) -> String {
+    let response = CoreResponse::<Value> {
+        abi_version: ABI_VERSION,
+        core_version: CORE_VERSION,
+        result: None,
+        error: Some(CoreErrorBody {
+            code,
+            message: message.into(),
+        }),
+    };
     serde_json::to_string(&response).unwrap_or_else(|_| {
         r#"{"abiVersion":1,"coreVersion":"unknown","error":{"code":"serialization-failed","message":"The OKF core response could not be serialized."}}"#.to_owned()
     })
@@ -338,6 +330,69 @@ fn serialize_response(response: CoreResponse) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inspection_envelope_retains_the_existing_json_bytes() {
+        let request = serde_json::json!({
+            "operation": "inspect",
+            "input": {
+                "bundle": {
+                    "rootUri": "file:///bundle",
+                    "revision": 17,
+                    "documents": [{
+                        "uri": "file:///bundle/a.md",
+                        "bundlePath": "a.md",
+                        "content": "---\ntype: concept\ntitle: \"日本語\"\ncustom: {z: 1, a: [true, null]}\n---\n# Concept\n[missing](./missing.md)\n",
+                        "contentHash": "test"
+                    }]
+                },
+                "now": "2026-12-30T00:00:00.000Z"
+            }
+        })
+        .to_string();
+        let CoreRequest::Inspect(input) = serde_json::from_str(&request).unwrap() else {
+            panic!("expected inspect request");
+        };
+        let mut bundle = parse_bundle(input.bundle);
+        let findings = validate_bundle(&bundle, &input.now);
+        bundle.findings.clone_from(&findings);
+        let graph = build_graph_payload_checked(&bundle).unwrap();
+        assert!(!bundle.concepts.is_empty());
+        assert!(!findings.is_empty());
+        let previous = serde_json::to_string(&CoreResponse {
+            abi_version: ABI_VERSION,
+            core_version: CORE_VERSION,
+            result: Some(
+                serde_json::to_value(Inspection {
+                    bundle,
+                    findings,
+                    graph,
+                })
+                .unwrap(),
+            ),
+            error: None,
+        })
+        .unwrap();
+
+        assert_eq!(dispatch_json(&request), previous);
+    }
+
+    #[test]
+    fn failed_result_serialization_returns_only_the_versioned_error() {
+        struct FailingResult;
+        impl Serialize for FailingResult {
+            fn serialize<S: serde::Serializer>(&self, _serializer: S) -> Result<S::Ok, S::Error> {
+                Err(serde::ser::Error::custom("test serialization failure"))
+            }
+        }
+
+        let response: Value = serde_json::from_str(&serialize_success(FailingResult)).unwrap();
+        assert_eq!(response["abiVersion"], ABI_VERSION);
+        assert_eq!(response["coreVersion"], CORE_VERSION);
+        assert!(response.get("result").is_none());
+        assert_eq!(response["error"]["code"], "serialization-failed");
+        assert_eq!(response["error"]["message"], "test serialization failure");
+    }
 
     #[test]
     fn metadata_is_versioned() {

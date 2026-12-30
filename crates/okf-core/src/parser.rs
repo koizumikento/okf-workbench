@@ -3827,6 +3827,9 @@ fn invalid_comment_separator_range(source: &str) -> Option<(usize, usize)> {
 }
 
 fn reserved_internal_tag(source: &str) -> Option<&'static str> {
+    if !source.contains('!') {
+        return None;
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     excluded_ranges.extend(plain_scalar_value_ranges(source));
@@ -3869,6 +3872,9 @@ fn reserved_internal_tag(source: &str) -> Option<&'static str> {
 }
 
 fn unsupported_yaml_2002_tag_range(source: &str) -> Option<(usize, usize, String)> {
+    if !source.contains('!') {
+        return None;
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     excluded_ranges.extend(plain_scalar_value_ranges(source));
@@ -3943,6 +3949,9 @@ fn unsupported_yaml_2002_tag_range(source: &str) -> Option<(usize, usize, String
 }
 
 fn unresolved_tight_alias_name(source: &str) -> Option<String> {
+    if !source.contains('*') {
+        return None;
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     excluded_ranges.extend(plain_scalar_value_ranges(source));
@@ -4352,6 +4361,9 @@ fn yaml_node_property_prefix_start(prefix: &str) -> usize {
 }
 
 fn invalid_explicit_timestamp_range(source: &str) -> Option<(usize, usize)> {
+    if !source.contains('!') {
+        return None;
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     normalize_ranges(&mut excluded_ranges);
@@ -6450,6 +6462,9 @@ fn yaml_syntax_is_empty(source: &str) -> bool {
 }
 
 fn multiline_quoted_scalar_ranges(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains(['"', '\'']) {
+        return Vec::new();
+    }
     let spans = line_spans(source);
     let mut ranges = spans
         .iter()
@@ -6513,6 +6528,9 @@ fn multiline_quoted_scalar_ranges(source: &str) -> Vec<(usize, usize)> {
 }
 
 fn generic_multiline_quoted_scalar_ranges(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains(['"', '\'']) {
+        return Vec::new();
+    }
     let excluded = block_scalar_body_ranges(source);
     let mut excluded_index = 0usize;
     let mut ranges = Vec::new();
@@ -6603,6 +6621,9 @@ fn quoted_scalar_can_start(source: &str, offset: usize) -> bool {
 }
 
 fn standard_set_body_ranges(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains('!') {
+        return Vec::new();
+    }
     let spans = line_spans(source);
     spans
         .iter()
@@ -6635,6 +6656,9 @@ fn standard_set_body_ranges(source: &str) -> Vec<(usize, usize)> {
 }
 
 fn standard_set_tag_occurrences(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains('!') {
+        return Vec::new();
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     normalize_ranges(&mut excluded_ranges);
@@ -7867,6 +7891,9 @@ fn duplicate_block_set_member_range(source: &str) -> Option<(usize, usize)> {
 }
 
 fn standard_flow_set_ranges(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains('!') {
+        return Vec::new();
+    }
     let mut ranges = flow_collection_ranges(source)
         .into_iter()
         .filter(|(opening, _)| {
@@ -8372,6 +8399,9 @@ fn duplicate_standard_set_map_key_range(source: &str) -> Option<(usize, usize)> 
 }
 
 fn duplicate_flow_mapping_key_range_anywhere(source: &str) -> Option<(usize, usize)> {
+    if !source.contains('{') {
+        return None;
+    }
     let block_scalar_ranges = block_scalar_body_ranges(source);
     let mut quote = None;
     let mut escaped = false;
@@ -8425,6 +8455,10 @@ fn duplicate_flow_mapping_key_range_anywhere(source: &str) -> Option<(usize, usi
 }
 
 fn block_scalar_body_ranges(source: &str) -> Vec<(usize, usize)> {
+    // A block scalar indicator always contains a literal | or >.
+    if !source.contains(['|', '>']) {
+        return Vec::new();
+    }
     let spans = line_spans(source);
     spans
         .iter()
@@ -10127,6 +10161,9 @@ fn flow_value_end(source: &str, start: usize) -> usize {
 }
 
 fn flow_collection_ranges(source: &str) -> Vec<(usize, usize)> {
+    if !source.contains(['[', '{']) {
+        return Vec::new();
+    }
     let mut excluded = block_scalar_body_ranges(source);
     excluded.extend(plain_scalar_value_ranges(source));
     normalize_ranges(&mut excluded);
@@ -13839,6 +13876,10 @@ fn yaml_collection_nesting_failure(source: &str) -> Option<String> {
 }
 
 fn yaml_alias_occurrence_count(source: &str) -> (usize, usize, usize) {
+    // Without an alias indicator no expansion or expanded scalar is possible.
+    if !source.contains('*') {
+        return (0, 0, 0);
+    }
     let mut excluded_ranges = block_scalar_body_ranges(source);
     excluded_ranges.extend(multiline_quoted_scalar_ranges(source));
     excluded_ranges.extend(plain_scalar_value_ranges(source));
@@ -16569,6 +16610,42 @@ fn failure(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn marker_absence_guards_do_not_hide_yaml_properties_or_ranges() {
+        let plain = "title: Example\ndescription: ordinary text\n";
+        assert!(block_scalar_body_ranges(plain).is_empty());
+        assert!(multiline_quoted_scalar_ranges(plain).is_empty());
+        assert!(generic_multiline_quoted_scalar_ranges(plain).is_empty());
+        assert!(flow_collection_ranges(plain).is_empty());
+        assert_eq!(yaml_alias_occurrence_count(plain), (0, 0, 0));
+        assert!(unresolved_tight_alias_name(plain).is_none());
+        assert!(reserved_internal_tag(plain).is_none());
+        assert!(unsupported_yaml_2002_tag_range(plain).is_none());
+        assert!(invalid_explicit_timestamp_range(plain).is_none());
+        assert!(standard_set_tag_occurrences(plain).is_empty());
+        assert!(standard_set_body_ranges(plain).is_empty());
+        assert!(standard_flow_set_ranges(plain).is_empty());
+        assert!(duplicate_flow_mapping_key_range_anywhere(plain).is_none());
+
+        assert!(!block_scalar_body_ranges("body: |\n  content\n").is_empty());
+        assert!(!block_scalar_body_ranges("body: >\n  content\n").is_empty());
+        assert!(!multiline_quoted_scalar_ranges("body: 'one\n  two'\n").is_empty());
+        assert!(!generic_multiline_quoted_scalar_ranges("body: \"one\n  two\"\n").is_empty());
+        assert!(!flow_collection_ranges("tags: [one, two]\n").is_empty());
+        assert_eq!(yaml_alias_occurrence_count("a: &a one\nb: *a\n").0, 1);
+        assert_eq!(
+            unresolved_tight_alias_name("a: *missing\n").as_deref(),
+            Some("missing")
+        );
+        assert_eq!(reserved_internal_tag("a: !oset {}\n"), Some("!oset"));
+        assert!(unsupported_yaml_2002_tag_range("a: !!unknown text\n").is_some());
+        assert!(invalid_explicit_timestamp_range("a: !!timestamp invalid\n").is_some());
+        assert!(!standard_set_tag_occurrences("a: !!set {one: null}\n").is_empty());
+        assert!(!standard_set_body_ranges("a: !!set\n  ? one\n").is_empty());
+        assert!(!standard_flow_set_ranges("a: !!set {one: null}\n").is_empty());
+        assert!(duplicate_flow_mapping_key_range_anywhere("a: {x: 1, x: 2}\n").is_some());
+    }
 
     #[test]
     fn finds_duplicate_properties_split_across_sequence_lines() {

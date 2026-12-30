@@ -5,6 +5,23 @@ All notable changes to OKF Workbench are documented in this file.
 The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and intends to use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) after the first public release.
 
+## 0.4.8 - 2026-12-30
+
+### Changed
+
+- Reduce workspace refresh latency by serializing typed OKF core responses
+  directly, without rebuilding the entire inspection as an intermediate JSON tree, and skip
+  YAML syntax scans when their required literal markers are absent.
+- Update the local 3D graph renderer to 3d-force-graph 1.81.9 and regenerate
+  the corresponding production third-party notices.
+- Update development-only typescript-eslint to 8.77.0. Preserve the VS Code
+  API floor of 1.123 and existing compatibility targets.
+
+### Security
+
+- Update the locked development-only parse5 to 8.1.1 (GHSA-wp8c-jm64-5g84),
+  together with its required entities 9.0.0 dependency.
+
 ## 0.4.7 - 2026-12-21
 
 ### Fixed

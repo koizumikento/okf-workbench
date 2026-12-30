@@ -182,6 +182,13 @@ using live credentials. Dependabot ignores only `@types/vscode` versions at `1.1
 or above, matching the `1.123.0` API floor (ADR 0014); the existing `1.120.0` types
 pin and tested editor versions do not change.
 
+The 2026-12-30 maintenance advances the development-only typescript-eslint line to
+`8.77.0` and refreshes the locked transitive parse5 to `8.1.1` for
+[GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84).
+The updated parse5 resolves entities `9.0.0` within its own declared range.
+Parse5 and entities remain development-only through the existing VSCE packaging tool. No install-script
+permissions, tooling baseline, or editor API floor change.
+
 ## Source layout
 
 The planned layout is refined as follows:
@@ -343,7 +350,12 @@ Vite, webpack, and Vite+ are not part of the initial pipeline. Esbuild directly 
 | YAML parsing | `yaml` `2.9.x` | Core parser; parse AST nodes with error details, retain original source, and normalize supported tags without carrying YAML-created object prototypes into the serializable model |
 | Markdown pre-AST tokenization | `micromark` `4.0.x`, `micromark-core-commonmark` `2.0.x`, `micromark-util-decode-string` `2.0.x`, `micromark-util-subtokenize` `2.1.x` | Core parser; wrap the public CommonMark list, quote, label-open, label-close, and attention constructs with fail-fast work guards, apply the same guarded grammar when constructing mdast, then enforce link, image, definition, autolink, label, and destination limits |
 | Markdown AST | `unified` `11.0.x`, `remark-parse` `11.0.x`, and focused unist visitors | Core parser; extract links and source positions without rendering HTML |
-| 3D graph | `3d-force-graph` `1.80.x` | Webview renderer adapter only |
+| 3D graph | `3d-force-graph` `1.81.x` | Webview renderer adapter only |
+
+The 2026-12-30 renderer patch to `3d-force-graph` `1.81.9` changes runtime
+package bytes but retains its existing dependency names, MIT license text, and
+offline Webview boundary. Regenerate and check the production notices and qualify
+the new package with the existing Webview and editor gates.
 
 The reviewed `3d-force-graph` `1.80.2` patch removes the synthetic pointer-up dispatch
 after node dragging, which newer Three.js no longer needs. The Workbench adapter keeps
